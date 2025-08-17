@@ -29,8 +29,11 @@ def extrair_dados_do_pdf(caminho_do_arquivo):
     if match_valor:
         valor = match_valor.group(1)
 
-    padrao_vencimento = r"(\d{2}\/\d{2}\/\d{4})"
-    match_vencimento = re.search(padrao_vencimento, texto_completo)
+#    - VENCIMENTO: Procura a palavra "VENCIMENTO" (ignorando se é maiúscula ou minúscula com re.IGNORECASE)
+    #    - .*: Procura por qualquer caractere (espaços, dois pontos, etc.) entre a palavra e a data
+    #    - (\d{2}\/\d{2}\/\d{4}): Captura a data no formato DD/MM/AAAA
+    padrao_vencimento = r"VENCIMENTO.*(\d{2}\/\d{2}\/\d{4})"
+    match_vencimento = re.search(padrao_vencimento, texto_completo, re.IGNORECASE)
     if match_vencimento:
         vencimento = match_vencimento.group(1)
 
@@ -42,7 +45,7 @@ def extrair_dados_do_pdf(caminho_do_arquivo):
 if __name__ == "__main__":
     
     # 1. Definimos o nome do arquivo que queremos analisar
-    arquivo_para_analisar = "conta_valida.pdf"
+    arquivo_para_analisar = "conta_real.pdf"
 
     # 2. CHAMAMOS nossa função para fazer o trabalho pesado
     #    Os valores que a função retornar serão guardados nas variáveis 'valor_extraido' e 'vencimento_extraido'
